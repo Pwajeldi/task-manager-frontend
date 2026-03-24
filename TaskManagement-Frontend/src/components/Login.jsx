@@ -27,6 +27,7 @@ const LoginForm = ()=>{ const navigate = useNavigate();
             // Decode the token
             const decodedToken = jwtDecode(token);
             const userRole = decodedToken["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
+            localStorage.setItem("role", userRole)
             console.log("User-role: "+userRole)
             if(userRole === "Admin"){
                 setTimeout(() => {

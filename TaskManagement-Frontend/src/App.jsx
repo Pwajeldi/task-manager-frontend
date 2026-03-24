@@ -6,6 +6,7 @@ import SignUpForm from './components/Signup'
 import { Toaster } from 'react-hot-toast'
 import AdminDashboard from './pages/admin/a-dashboard'
 import UserDashboard from './pages/user/u-dashboard'
+import SecureRoute from './components/SecureRoute'
 
 function App() {
 
@@ -17,8 +18,20 @@ function App() {
         <Route path="/login" element={< LoginForm/>} />
         <Route path='/' element={<Navigate to="/login"/>} />
         <Route path="/signup" element={< SignUpForm/>} />
-        <Route path="/adminpage" element={<AdminDashboard />} />
-        <Route path="/userpage" element={<UserDashboard />} />
+
+        <Route path="/adminpage" element=
+          {<SecureRoute allowedRole="Admin">
+            <AdminDashboard />
+            </SecureRoute>
+          }
+        />
+
+        <Route path="/userpage" element=
+        {<SecureRoute allowedRole="User">
+          <UserDashboard />
+        </SecureRoute>
+        } 
+        />
       </Routes>
     </BrowserRouter>
     </>
