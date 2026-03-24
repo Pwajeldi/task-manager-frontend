@@ -2,9 +2,12 @@ import { useState } from "react"
 import axios from 'axios'
 import "./login.css"
 import {User, Lock} from "@boxicons/react"
+import toast from "react-hot-toast"
+import {Link, useNavigate} from "react-router-dom"
+import {jwtDecode} from "jwt-decode"
 
 
-const LoginForm = ()=>{
+const LoginForm = ()=>{ const navigate = useNavigate();
     // Setting the values of email and password from use
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
@@ -20,9 +23,20 @@ const LoginForm = ()=>{
             const token = apiResponse.data.token
             console.log("User logged-in succsessfuly")
             localStorage.setItem("authToken", token) // Saves the token in local storage.
-            alert("Successful Log-in");
+
+            // Decode the token
+            const decodedToken = jwtDecode(token);
+            const userRole = decodedToken["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"]
+            console.log("User-role: "+userRole)
+            if(userRole === "Admin"){
+                setTimeout(() => {
+                    navigate("/adminpage")
+                }, 1000);
+            }
+            navigate("/userpage")
+            return toast.success("Successful Log-in");
         }
-        catch(err){alert("Error: "+ err.message);
+        catch(err){toast.error("Error: "+ err.message);
             console.error("An error occured: "+ err.message)
         }
     }
@@ -46,9 +60,8 @@ const LoginForm = ()=>{
             </div>
                 <button type="submit" id="loginbtn">Login</button>
             <div id="reg-link">
-                <p>Don't have an account?  <a href="#">Sign-up</a></p>
+                <p>Don't have an account?  <Link to="/signup">Sign up here</Link></p>
             </div>
-            
         </form>
     </div>
        

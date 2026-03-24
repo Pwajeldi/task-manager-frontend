@@ -1,0 +1,116 @@
+*{
+    margin: 0;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+#formcontainer{
+    background: transparent;
+    border: 2px solid rgb(65, 65, 65, .2);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .2);
+    backdrop-filter: blur(15px);
+    width: 420px;
+    color: #fff;
+    border-radius: 10px;
+    padding: 30px 40px;
+}
+
+#formcontainer h1{
+    text-align: center;
+    font-size: 36px;
+}
+
+#formcontainer #input-box{
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-top: 30px;
+}
+
+#formcontainer #reset{
+    display: flex;
+    justify-content: right;
+    margin: -15px o 15px;
+}
+
+#formcontainer #loginbtn{
+    width: 100%;
+    height: 45px;
+    background: #fff;
+    border: none;
+    outline: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgb(0, 0, 0, .1);
+    cursor: pointer;
+    color: #333;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+#loginbtn :hover{
+    background: #252424;
+}
+
+#formcontainer #reg-link{
+    font-size: 14.5px;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+#reg-link p Link{
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+}
+
+#reg-link p Link:hover{
+    text-decoration: underline;
+
+}
+
+
+#input-box input{
+    width: 98%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border: 2px solid rgb(202, 199, 199, .5);
+    border-radius: 40px;
+    font-size: 14px;
+    color: #fff;
+    padding: 20px 45px 20px 20px;
+}
+
+#input-box input::placeholder{
+    color: #fff;
+}
+
+#input-box #bx-user{
+    position: absolute;
+    right: 20px;
+    top: 28%;
+    transform: translate(-50%);
+    font-size: 15px;
+}
+
+
+
+
+
+
+
+#root{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: url("../assets/Brainstorm.jpg") no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    background-position: center;
+}
+
+
